@@ -27,9 +27,15 @@ def tests_and_targets(build):
     out = subprocess.run(["ninja", "-C", str(build), "-t", "targets", "all"], capture_output=True, text=True).stdout
     phony = {line.split(":")[0] for line in out.splitlines() if line.endswith(": phony")}
     root = build.resolve().as_posix()
-    tests = {}
+    tests, slow = {}, set()
     for f in build.rglob("CTestTestfile.cmake"):
-        for m in re.finditer(r"^add_test\(\[=\[(.+?)\]=\] (.*)$", f.read_text(encoding="utf-8", errors="replace"), re.M):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        # vulkan_validation_gate.py rejects tests whose TIMEOUT property is over 30 seconds.
+        for m in re.finditer(r"^set_tests_properties\(\[=\[(.+?)\]=\] PROPERTIES (.*)$", text, re.M):
+            t = re.search(r'TIMEOUT "([0-9.]+)"', m.group(2))
+            if t and not 0 < float(t.group(1)) <= 30:
+                slow.add(m.group(1))
+        for m in re.finditer(r"^add_test\(\[=\[(.+?)\]=\] (.*)$", text, re.M):
             name, rest = m.groups()
             if name.startswith("vulkan_validation_gate"):
                 continue
@@ -38,7 +44,7 @@ def tests_and_targets(build):
                 stem = Path(p).name.split(".")[0]
                 stems |= {stem, stem.removeprefix("lib")}
             tests[name] = sorted(s for s in stems if s in phony)
-    return tests
+    return {n: t for n, t in tests.items() if n not in slow}
 
 
 def main():
