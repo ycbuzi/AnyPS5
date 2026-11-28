@@ -1,0 +1,165 @@
+# GPU tests of upstream pull requests on Mesa's software Vulkan driver (lavapipe), 2026-11-28. Upstream runs its Vulkan
+# tests only on pushes to main, so pull requests get none; this runs upstream's tools/vulkan_validation_gate.py on each
+# queued PR merged into main against main itself, with the Khronos validation layer on, and reports through the same
+# artifacts as fork-prtest.yml. forkci.py (ycbuzi/anyps5-tools ci/) queues PRs that change GPU code in gpu-queue.json.
+# lavapipe is a CPU implementation of Vulkan: it finds API misuse, validation errors and crashes, not real-driver bugs.
+name: Fork GPU tests (lavapipe)
+
+on:
+  push:
+    branches: [prtest-runner]
+    paths: [gpu-queue.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-gpu
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.q.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: q
+        run: echo "matrix=$(jq -c . gpu-queue.json)" >> "$GITHUB_OUTPUT"
+
+  gpu:
+    needs: plan
+    if: needs.plan.outputs.matrix != '[]'
+    name: ${{ matrix.pr }} lavapipe
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    defaults:
+      run:
+        shell: bash
+    env:
+      PR: ${{ matrix.pr }}
+      HEAD: ${{ matrix.head }}
+      MAIN: ${{ matrix.main }}
+      W: /home/runner/w
+      O: /home/runner/w/out
+      CC_ARGS: >-
+        --cmake-arg=-DCMAKE_C_COMPILER=gcc-14 --cmake-arg=-DCMAKE_CXX_COMPILER=g++-14
+        --cmake-arg=-DCMAKE_C_COMPILER_LAUNCHER=ccache --cmake-arg=-DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      CCACHE_BASEDIR: /home/runner/w
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: runner
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -n 1
+      - name: Check out main and the pull request merged into main
+        id: merge
+        run: |
+          mkdir -p "$O"
+          git clone -q --filter=blob:none https://github.com/boykopovar/AnyPS5 "$W/base"
+          cd "$W/base"
+          git checkout -q --detach "$MAIN"
+          git fetch -q --no-tags origin "+refs/pull/$PR/head:refs/remotes/pull/$PR"
+          if [ "$(git rev-parse "refs/remotes/pull/$PR")" != "$HEAD" ]; then echo stale > "$O/status"; exit 0; fi
+          git worktree add -q --detach "$W/cand" "$MAIN"
+          cd "$W/cand"
+          if ! git -c user.name=ci -c user.email=ci@localhost merge -q --no-ff --no-edit "refs/remotes/pull/$PR"; then echo conflict > "$O/status"; exit 0; fi
+          git diff --name-only "$MAIN" HEAD > "$O/changed.txt"
+          echo "merged=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo ok=1 >> "$GITHUB_OUTPUT"
+      - name: Check out the submodules of both trees
+        if: steps.merge.outputs.ok == '1'
+        run: |
+          for t in base cand; do git -C "$W/$t" submodule update -q --init --recursive --depth 1 --jobs 8; done
+      - name: Install the build dependencies, lavapipe and the validation layer
+        if: steps.merge.outputs.ok == '1'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ninja-build ccache gcc-14 g++-14 libx11-dev libxext-dev libxrandr-dev libwayland-dev \
+            libxkbcommon-dev libegl-dev libdecor-0-dev libpipewire-0.3-dev libpulse-dev libasound2-dev \
+            mesa-vulkan-drivers vulkan-validationlayers vulkan-tools xvfb jq > /dev/null
+          vulkaninfo --summary 2>/dev/null | grep -E 'deviceName|driverInfo|apiVersion' | sort -u | tee "$O/device.txt"
+      - if: steps.merge.outputs.ok == '1'
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: fork-lavapipe
+          max-size: 3G
+          save: ${{ strategy.job-index == 0 }}
+      - name: Pick the GPU tests that exist on main
+        id: pick
+        if: steps.merge.outputs.ok == '1'
+        run: |
+          if ! cmake -S "$W/base" -B "$W/probe" -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+               -DCMAKE_C_COMPILER=gcc-14 -DCMAKE_CXX_COMPILER=g++-14 > "$O/probe.log" 2>&1; then
+            echo configure-failed > "$O/status"; tail -n 30 "$O/probe.log"; exit 0
+          fi
+          python3 runner/gpu_select.py "$W/probe" "$O/changed.txt" > "$O/selection.json"
+          rm -rf "$W/probe"
+          jq -c . "$O/selection.json"
+          if [ "$(jq '.tests | length' "$O/selection.json")" = 0 ]; then echo no-tests > "$O/status"; exit 0; fi
+          echo ok=1 >> "$GITHUB_OUTPUT"
+      - name: Run the validation gate on lavapipe
+        if: steps.pick.outputs.ok == '1'
+        env:
+          GALLIUM_OVERRIDE_CPU_CAPS: avx
+        run: |
+          regex=$(jq -r '"^(" + (.tests | map(gsub("\\."; "\\.")) | join("|")) + ")$"' "$O/selection.json")
+          mapfile -t targets < <(jq -r '.targets[] | "--target=" + .' "$O/selection.json")
+          start=$(date +%s)
+          set +e
+          CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) xvfb-run -a -s "-screen 0 1280x720x24" \
+            python3 "$W/base/tools/vulkan_validation_gate.py" --baseline "$W/base" "$MAIN" --candidate "$W/cand" "${{ steps.merge.outputs.merged }}" \
+            --output "$W/gate" --tests "$regex" "${targets[@]}" --gpu llvmpipe --repeat 2 --timeout 7200 $CC_ARGS > "$O/gate.log" 2>&1
+          echo $? > "$O/gate-rc"
+          echo $(( $(date +%s) - start )) > "$O/gate-sec"
+          tail -n 40 "$O/gate.log"
+          cp "$W/gate/report.json" "$O/report.json" 2>/dev/null || true
+          for side in baseline candidate; do
+            for f in "$W/gate/$side"/build-*.log; do [ -f "$f" ] && grep -h '^FAILED:' -A 12 "$f" | head -n 60 > "$O/$side-$(basename "$f" .log)-errors.txt"; done
+          done
+          find "$O" -name '*-errors.txt' -empty -delete
+      - name: Write the report
+        if: always()
+        run: |
+          rc=$(cat "$O/gate-rc" 2>/dev/null)
+          status=$(cat "$O/status" 2>/dev/null || { [ -n "$rc" ] && echo tested || echo job-failed; })
+          {
+            echo "pr=$PR"
+            echo "head=$HEAD"
+            echo "main=$MAIN"
+            echo "merged=${{ steps.merge.outputs.merged }}"
+            echo "os=lavapipe"
+            echo "kind=gpu"
+            echo "job=lavapipe/gpu"
+            echo "status=$status"
+            echo "gate_rc=$rc"
+            echo "gate_sec=$(cat "$O/gate-sec" 2>/dev/null)"
+            echo "tests=$(jq -r '.tests | length' "$O/selection.json" 2>/dev/null)"
+            echo "areas=$(jq -r '.areas | join(", ")' "$O/selection.json" 2>/dev/null)"
+            echo "new=$(jq -c '.new_diagnostics // {}' "$O/report.json" 2>/dev/null)"
+            echo "problems=$(jq -c '.problems // []' "$O/report.json" 2>/dev/null | cut -c1-1500)"
+            echo "device=$(grep -m1 deviceName "$O/device.txt" 2>/dev/null | sed 's/.*= *//')"
+            echo "driver=$(grep -m1 driverInfo "$O/device.txt" 2>/dev/null | sed 's/.*= *//')"
+            echo "gcc=$(gcc-14 -dumpfullversion 2>/dev/null)"
+            echo "runner=${ImageOS:-ubuntu} ${ImageVersion:-}"
+            echo "url=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$O/report.txt"
+          cat "$O/report.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r-${{ matrix.pr }}-lavapipe-gpu
+          path: |
+            /home/runner/w/out
+            !/home/runner/w/out/probe.log
+          retention-days: 14
