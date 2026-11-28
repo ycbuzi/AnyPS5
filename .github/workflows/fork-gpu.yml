@@ -113,19 +113,38 @@ jobs:
         env:
           GALLIUM_OVERRIDE_CPU_CAPS: avx
         run: |
-          regex=$(jq -r '"^(" + (.tests | map(gsub("\\."; "\\.")) | join("|")) + ")$"' "$O/selection.json")
-          mapfile -t targets < <(jq -r '.targets[] | "--target=" + .' "$O/selection.json")
+          gate() {  # $1 = new output directory
+            regex=$(jq -r '"^(" + (.tests | map(gsub("\\."; "\\.")) | join("|")) + ")$"' "$O/selection.json")
+            mapfile -t targets < <(jq -r '.targets[] | "--target=" + .' "$O/selection.json")
+            CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) xvfb-run -a -s "-screen 0 1280x720x24" \
+              python3 "$W/base/tools/vulkan_validation_gate.py" --baseline "$W/base" "$MAIN" --candidate "$W/cand" "${{ steps.merge.outputs.merged }}" \
+              --output "$1" --tests "$regex" "${targets[@]}" --gpu llvmpipe --repeat 2 --timeout 7200 $CC_ARGS >> "$O/gate.log" 2>&1
+            echo $? > "$O/gate-rc"
+          }
           start=$(date +%s)
           set +e
-          CMAKE_BUILD_PARALLEL_LEVEL=$(nproc) xvfb-run -a -s "-screen 0 1280x720x24" \
-            python3 "$W/base/tools/vulkan_validation_gate.py" --baseline "$W/base" "$MAIN" --candidate "$W/cand" "${{ steps.merge.outputs.merged }}" \
-            --output "$W/gate" --tests "$regex" "${targets[@]}" --gpu llvmpipe --repeat 2 --timeout 7200 $CC_ARGS > "$O/gate.log" 2>&1
-          echo $? > "$O/gate-rc"
+          G="$W/gate"
+          gate "$G"
+          # Tests that pass without ever opening Vulkan count as gate problems; learn them and rerun once without them.
+          if [ "$(cat "$O/gate-rc")" = 1 ] && [ -f "$G/report.json" ]; then
+            python3 runner/gpu_select.py learn "$G/report.json" "$O/selection.json" > "$O/learned.json"; again=$?
+            jq -r '.not_vulkan[]' "$O/learned.json" > "$O/not_vulkan.txt"
+            if [ "$again" = 0 ]; then
+              if [ "$(jq '.tests | length' "$O/learned.json")" = 0 ]; then
+                echo no-vulkan-tests > "$O/status"
+              else
+                cp "$O/learned.json" "$O/selection.json"
+                echo "== rerun without $(wc -l < "$O/not_vulkan.txt") tests that never open Vulkan" >> "$O/gate.log"
+                G="$W/gate2"
+                gate "$G"
+              fi
+            fi
+          fi
           echo $(( $(date +%s) - start )) > "$O/gate-sec"
           tail -n 40 "$O/gate.log"
-          cp "$W/gate/report.json" "$O/report.json" 2>/dev/null || true
+          cp "$G/report.json" "$O/report.json" 2>/dev/null || true
           for side in baseline candidate; do
-            for f in "$W/gate/$side"/build-*.log; do [ -f "$f" ] && grep -h '^FAILED:' -A 12 "$f" | head -n 60 > "$O/$side-$(basename "$f" .log)-errors.txt"; done
+            for f in "$G/$side"/build-*.log; do [ -f "$f" ] && grep -h '^FAILED:' -A 12 "$f" | head -n 60 > "$O/$side-$(basename "$f" .log)-errors.txt"; done
           done
           find "$O" -name '*-errors.txt' -empty -delete
       - name: Write the report
@@ -146,6 +165,7 @@ jobs:
             echo "gate_sec=$(cat "$O/gate-sec" 2>/dev/null)"
             echo "tests=$(jq -r '.tests | length' "$O/selection.json" 2>/dev/null)"
             echo "areas=$(jq -r '.areas | join(", ")' "$O/selection.json" 2>/dev/null)"
+            echo "not_vulkan=$(tr '\n' ' ' < "$O/not_vulkan.txt" 2>/dev/null)"
             echo "new=$(jq -c '.new_diagnostics // {}' "$O/report.json" 2>/dev/null)"
             echo "problems=$(jq -c '.problems // []' "$O/report.json" 2>/dev/null | cut -c1-1500)"
             echo "device=$(grep -m1 deviceName "$O/device.txt" 2>/dev/null | sed 's/.*= *//')"
