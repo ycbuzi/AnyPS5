@@ -21,6 +21,9 @@ AREAS = [("AGC", r"libSceAgcDriver|libSceAgc\b|libSceAgc/",
          ("Vulkan", r"[Vv]ulkan", r"vulkan|^agc_driver$")]
 GPU_TEST = re.compile(r"(agc|video_?out|gnm|shader|vulkan)", re.I)
 MAX_TESTS = 60
+# Variables vulkan_validation_gate.py sets itself (its FORCED and PUBLIC_ENV); tests may not change them.
+GATE_ENV = re.compile(r'ENVIRONMENT(?:_MODIFICATION)? "[^"]*\b(?:ANYPS5_REQUIRE_VULKAN|ANYPS5_NO_SHADER_CACHE|VK_INSTANCE_LAYERS'
+                      r'|VK_LOADER_DEBUG|ANYPS5_GPU|VK_ICD_FILENAMES|VK_DRIVER_FILES|VK_LAYER_PATH)=')
 
 
 def tests_and_targets(build):
@@ -30,10 +33,12 @@ def tests_and_targets(build):
     tests, slow = {}, set()
     for f in build.rglob("CTestTestfile.cmake"):
         text = f.read_text(encoding="utf-8", errors="replace")
-        # vulkan_validation_gate.py rejects tests whose TIMEOUT property is over 30 seconds.
+        # Skip tests vulkan_validation_gate.py refuses: TIMEOUT over 30 s, TIMEOUT_AFTER_MATCH, or an
+        # ENVIRONMENT(_MODIFICATION) property that touches a variable the gate sets (e.g. unsetting VK_INSTANCE_LAYERS).
         for m in re.finditer(r"^set_tests_properties\(\[=\[(.+?)\]=\] PROPERTIES (.*)$", text, re.M):
-            t = re.search(r'TIMEOUT "([0-9.]+)"', m.group(2))
-            if t and not 0 < float(t.group(1)) <= 30:
+            props = m.group(2)
+            t = re.search(r'TIMEOUT "([0-9.]+)"', props)
+            if (t and not 0 < float(t.group(1)) <= 30) or "TIMEOUT_AFTER_MATCH" in props or GATE_ENV.search(props):
                 slow.add(m.group(1))
         for m in re.finditer(r"^add_test\(\[=\[(.+?)\]=\] (.*)$", text, re.M):
             name, rest = m.groups()
