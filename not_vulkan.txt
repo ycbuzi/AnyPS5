@@ -1,6 +1,7 @@
 agc_buffer_pool
 agc_buffer_pool_small_device_no_staging
 agc_buffer_pool_small_device_shared
+agc_command_state
 agc_commands
 agc_compute_pipeline_capture
 agc_compute_pipeline_capture_optional_byte_cap
@@ -11,9 +12,11 @@ agc_context_state_size_tests
 agc_create_shader
 agc_device_memory_fallback
 agc_draw_setup
+agc_driver_covered_centroid_state
 agc_driver_draw_finisher_trace_disabled
 agc_driver_draw_pipeline_trace_disabled
 agc_driver_draw_program_trace
+agc_driver_dual_source_blend_state
 agc_driver_frame_replay_blocking
 agc_driver_frame_replay_calls_v1
 agc_driver_frame_replay_compared_unwatch_race
@@ -52,6 +55,7 @@ agc_driver_frame_replay_zero
 agc_driver_pipeline_profile
 agc_driver_pipeline_untimed
 agc_driver_pm4_context_reg_rmw
+agc_driver_single_sample_dither_state
 agc_gcn_color_target
 agc_gcn_decode
 agc_gcn_vop3_compare_true
