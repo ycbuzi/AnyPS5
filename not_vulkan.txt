@@ -59,6 +59,7 @@ agc_graphics_pipeline_library
 agc_host_report_vulkan
 agc_initialization
 agc_mubuf_lds_decode
+agc_performance_trace
 agc_pipeline_cache_allocation_busy
 agc_pipeline_cache_allocation_destructor
 agc_pipeline_cache_allocation_now
