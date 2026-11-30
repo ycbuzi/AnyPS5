@@ -106,6 +106,7 @@ agc_shader_shared_table_resolution
 agc_shader_table_binding_growth
 agc_shader_table_keep
 agc_shader_table_resolution_growth
+agc_tessellation_lowering
 agc_tessellation_pipeline_cache
 agc_vop1_sdwa_move_decode
 agc_vop2_encoding_decode
