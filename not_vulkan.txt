@@ -12,6 +12,7 @@ agc_context_state_size_tests
 agc_create_shader
 agc_dcc_key_sharing
 agc_deferred_destruction
+agc_denormal_flush_elimination
 agc_device_memory_fallback
 agc_display_buffer_dcc
 agc_draw_setup
@@ -60,6 +61,7 @@ agc_driver_pipeline_profile
 agc_driver_pipeline_untimed
 agc_driver_pm4_context_reg_rmw
 agc_driver_single_sample_dither_state
+agc_f32_nan_result_selects
 agc_frame_capture
 agc_frame_capture_filter
 agc_frame_capture_reuse
@@ -71,6 +73,7 @@ agc_host_report
 agc_host_report_vulkan
 agc_initialization
 agc_mubuf_lds_decode
+agc_nan_payload_elimination
 agc_performance_overlay_device_selection_cpu
 agc_performance_overlay_statistics
 agc_performance_overlay_statistics_configured_trace_count
@@ -100,6 +103,7 @@ agc_pipeline_store_touch
 agc_recorder_batch_fences
 agc_recorder_device_selection
 agc_recorder_kept_bytes
+agc_redundant_value_elimination
 agc_runtime_switches
 agc_runtime_switches_refused
 agc_runtime_switches_rotated
