@@ -57,6 +57,7 @@ agc_driver_frame_replay_unwatched
 agc_driver_frame_replay_watched_existing
 agc_driver_frame_replay_zero
 agc_driver_key_miss
+agc_driver_nop_data_packet
 agc_driver_pipeline_profile
 agc_driver_pipeline_untimed
 agc_driver_pm4_context_reg_rmw
@@ -74,6 +75,7 @@ agc_host_report_vulkan
 agc_initialization
 agc_mubuf_lds_decode
 agc_nan_payload_elimination
+agc_packet_info_tests
 agc_performance_overlay_device_selection_cpu
 agc_performance_overlay_statistics
 agc_performance_overlay_statistics_configured_trace_count
@@ -134,6 +136,7 @@ agc_write_tracking_generation_wrap
 agc_write_tracking_import_keeps_read_traps
 agc_write_tracking_import_over_read_traps
 agc_write_tracking_mark_order
+agcvsh_packet_writer
 gnm_default_state_200
 gnm_driver_packets
 gnm_shader_writers
