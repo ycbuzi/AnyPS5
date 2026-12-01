@@ -11,6 +11,7 @@ agc_compute_pipeline_capture_optional_io
 agc_context_state_size_tests
 agc_create_shader
 agc_dcc_key_sharing
+agc_deferred_destruction
 agc_device_memory_fallback
 agc_display_buffer_dcc
 agc_draw_setup
