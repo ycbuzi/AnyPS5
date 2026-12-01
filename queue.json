@@ -1,274 +1,306 @@
 [
  {
-  "pr": "16472",
-  "head": "57527ab7f9af8b3dca47312902fdfc90bd0125a6",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "10867",
+  "head": "c1c1b969cd49dca6752f00eb386ae7b303e7019d",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16472",
-  "head": "57527ab7f9af8b3dca47312902fdfc90bd0125a6",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "10867",
+  "head": "c1c1b969cd49dca6752f00eb386ae7b303e7019d",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16812",
-  "head": "8602f4bb508a10ce93aa48e2335074ffbb4a6aaf",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28454",
+  "head": "0089ba349670ef8967cb20634af691094f28086c",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16812",
-  "head": "8602f4bb508a10ce93aa48e2335074ffbb4a6aaf",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28454",
+  "head": "0089ba349670ef8967cb20634af691094f28086c",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16814",
-  "head": "2febe6158e2bb72c5217ba607d1c90c68d722e45",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28364",
+  "head": "33625ee9f2c7ba5e77a912965388684ba6c69205",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28364",
+  "head": "33625ee9f2c7ba5e77a912965388684ba6c69205",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-11-arm",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28363",
+  "head": "9d9a305fec07a2804f17bc28ce1b7fce88d4fc9d",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28363",
+  "head": "9d9a305fec07a2804f17bc28ce1b7fce88d4fc9d",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-11-arm",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28241",
+  "head": "d01b2b34ffe5fa78d362b99a2367b1c8dc86474b",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16814",
-  "head": "2febe6158e2bb72c5217ba607d1c90c68d722e45",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28241",
+  "head": "d01b2b34ffe5fa78d362b99a2367b1c8dc86474b",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16631",
-  "head": "40c3c50851f11d174a1e96da8a99a352dc3eed42",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28485",
+  "head": "dddc15454908e99edde6307f93731a7bc160ebfb",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "16631",
-  "head": "40c3c50851f11d174a1e96da8a99a352dc3eed42",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28485",
+  "head": "dddc15454908e99edde6307f93731a7bc160ebfb",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "28483",
-  "head": "478c70f7f859bc05e4bae43be2464a6e584a3ec6",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28485",
+  "head": "dddc15454908e99edde6307f93731a7bc160ebfb",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "linux",
+  "kind": "cpu",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28481",
+  "head": "b2565ef0917a537a0faf29d5575854917108673b",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "28483",
-  "head": "478c70f7f859bc05e4bae43be2464a6e584a3ec6",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28481",
+  "head": "b2565ef0917a537a0faf29d5575854917108673b",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
   "pr": "28482",
   "head": "484f0be2db35d92caa6b3fd90bc2f9a52b146f2a",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
   "pr": "28482",
   "head": "484f0be2db35d92caa6b3fd90bc2f9a52b146f2a",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "9773",
-  "head": "f934c4b2c53aae56b3abebf933c32c27df08ba94",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28483",
+  "head": "478c70f7f859bc05e4bae43be2464a6e584a3ec6",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "9773",
-  "head": "f934c4b2c53aae56b3abebf933c32c27df08ba94",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28483",
+  "head": "478c70f7f859bc05e4bae43be2464a6e584a3ec6",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "9584",
-  "head": "bdcb263095b74c4403680707ebe0a3245a89a426",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28484",
+  "head": "08d17a0c49b473c8e6549507629e83fe3677218e",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
-  "pr": "9584",
-  "head": "bdcb263095b74c4403680707ebe0a3245a89a426",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "pr": "28484",
+  "head": "08d17a0c49b473c8e6549507629e83fe3677218e",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28480",
+  "head": "94cbbfffdfccaffbfc7d24efc8a7ee2ba7c0904c",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2025",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "28480",
+  "head": "94cbbfffdfccaffbfc7d24efc8a7ee2ba7c0904c",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16472",
+  "head": "e5d87326aa37d583e4401742ab27df1c9b56f117",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2025",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16472",
+  "head": "e5d87326aa37d583e4401742ab27df1c9b56f117",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16631",
+  "head": "0a5699c99f3c8209a59658c6a25e25cae1863b99",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2025",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16631",
+  "head": "0a5699c99f3c8209a59658c6a25e25cae1863b99",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16814",
+  "head": "2febe6158e2bb72c5217ba607d1c90c68d722e45",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2025",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16814",
+  "head": "2febe6158e2bb72c5217ba607d1c90c68d722e45",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16812",
+  "head": "8602f4bb508a10ce93aa48e2335074ffbb4a6aaf",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2025",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "16812",
+  "head": "8602f4bb508a10ce93aa48e2335074ffbb4a6aaf",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
  },
  {
   "pr": "6924",
   "head": "77f6d9eb873a3caf22609893946f04f99cf984a9",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
   "pr": "6924",
   "head": "77f6d9eb873a3caf22609893946f04f99cf984a9",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2022",
   "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "6188",
-  "head": "aa699de9126da33d654d20c27553138549269546",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "6188",
-  "head": "aa699de9126da33d654d20c27553138549269546",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "6186",
-  "head": "9a00b0c8168d67cdb62cd6e90e209f744e2c34ed",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "6186",
-  "head": "9a00b0c8168d67cdb62cd6e90e209f744e2c34ed",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "5609",
-  "head": "09238da8206e0aa70d8966c69f822c297da36308",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "5609",
-  "head": "09238da8206e0aa70d8966c69f822c297da36308",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "4472",
-  "head": "c58f968028ccef496eb2270918aac49579780d6d",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "4472",
-  "head": "c58f968028ccef496eb2270918aac49579780d6d",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28414",
-  "head": "7d8ad85c030a977b60ae87232f8adfc8647ed8f5",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28414",
-  "head": "7d8ad85c030a977b60ae87232f8adfc8647ed8f5",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28411",
-  "head": "c5edf758bc5e3a0a1951c02cf220dc3173ab376e",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28411",
-  "head": "c5edf758bc5e3a0a1951c02cf220dc3173ab376e",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28410",
-  "head": "6eccfd4526fa2611ecfbf84cc25826f62b8a5acf",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2025",
-  "kind": "full",
-  "batch": "20261130-235129"
- },
- {
-  "pr": "28410",
-  "head": "6eccfd4526fa2611ecfbf84cc25826f62b8a5acf",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  },
  {
   "pr": "0",
-  "head": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "os": "windows-2022",
-  "kind": "full",
-  "batch": "20261130-235129"
+  "head": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "linux",
+  "kind": "cpu",
+  "batch": "20261201-012515"
  },
  {
   "pr": "0",
-  "head": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
-  "main": "93d64f2d1e75002e1848faaf67cd6dbd29466059",
+  "head": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-11-arm",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "0",
+  "head": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "full",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "0",
+  "head": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "os": "windows-2022",
+  "kind": "relinker",
+  "batch": "20261201-012515"
+ },
+ {
+  "pr": "0",
+  "head": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
+  "main": "f670bccbdf92fd7dd72793cb371b1589cb61d979",
   "os": "windows-2025",
   "kind": "full",
-  "batch": "20261130-235129"
+  "batch": "20261201-012515"
  }
 ]
