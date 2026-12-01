@@ -11,6 +11,7 @@ agc_compute_pipeline_capture_optional_io
 agc_context_state_size_tests
 agc_create_shader
 agc_dcc_key_sharing
+agc_default_cx_state_range
 agc_deferred_destruction
 agc_denormal_flush_elimination
 agc_device_memory_fallback
@@ -63,6 +64,7 @@ agc_driver_pipeline_untimed
 agc_driver_pm4_context_reg_rmw
 agc_driver_single_sample_dither_state
 agc_f32_nan_result_selects
+agc_float32_flush_control
 agc_frame_capture
 agc_frame_capture_filter
 agc_frame_capture_reuse
@@ -73,6 +75,7 @@ agc_graphics_pipeline_library
 agc_host_report
 agc_host_report_vulkan
 agc_initialization
+agc_memset_exclusive_commands
 agc_mubuf_lds_decode
 agc_nan_payload_elimination
 agc_packet_info_tests
