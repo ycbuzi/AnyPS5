@@ -15,6 +15,7 @@ agc_default_cx_state_range
 agc_deferred_destruction
 agc_deferred_memory_accounting
 agc_denormal_flush_elimination
+agc_device_fault
 agc_device_memory_fallback
 agc_display_buffer_dcc
 agc_draw_setup
