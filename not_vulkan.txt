@@ -63,6 +63,7 @@ agc_driver_pipeline_profile
 agc_driver_pipeline_untimed
 agc_driver_pm4_context_reg_rmw
 agc_driver_registration_prepare_budget
+agc_driver_sample_order_planning
 agc_driver_single_sample_dither_state
 agc_f32_nan_result_selects
 agc_float32_flush_control
@@ -73,6 +74,8 @@ agc_gcn_color_target
 agc_gcn_decode
 agc_gcn_vop3_compare_true
 agc_graphics_pipeline_library
+agc_guarded_memory_loads
+agc_guarded_memory_loads_coherent_atomic_loads
 agc_host_report
 agc_host_report_vulkan
 agc_initialization
