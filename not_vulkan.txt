@@ -69,6 +69,7 @@ agc_driver_register_key
 agc_driver_registration_prepare_budget
 agc_driver_sample_order_planning
 agc_driver_single_sample_dither_state
+agc_driver_unsupported_diagnostics
 agc_f32_nan_result_selects
 agc_float32_flush_control
 agc_frame_capture
