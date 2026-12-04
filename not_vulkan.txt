@@ -82,6 +82,7 @@ agc_graphics_pipeline_library
 agc_gs_oversubscription_tests
 agc_guarded_memory_loads
 agc_guarded_memory_loads_coherent_atomic_loads
+agc_host_hdr
 agc_host_report
 agc_host_report_vulkan
 agc_image_memory
