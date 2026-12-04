@@ -75,6 +75,7 @@ agc_float32_flush_control
 agc_frame_capture
 agc_frame_capture_filter
 agc_frame_capture_reuse
+agc_frame_dump_io
 agc_gcn_color_target
 agc_gcn_decode
 agc_gcn_vop3_compare_true
