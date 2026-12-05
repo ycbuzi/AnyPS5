@@ -94,6 +94,15 @@ agc_image_memory
 agc_image_memory_accounting
 agc_initialization
 agc_interpolant_mapping
+agc_mapped_copy_boundaries
+agc_mapped_copy_compare-differs
+agc_mapped_copy_compare-prefix
+agc_mapped_copy_compare-reset
+agc_mapped_copy_hooks
+agc_mapped_copy_partial
+agc_mapped_copy_reset
+agc_mapped_copy_reuse
+agc_mapped_copy_valid
 agc_memory_accounting
 agc_memory_accounting_budget_cap
 agc_memory_accounting_budget_floor
