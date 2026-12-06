@@ -83,10 +83,12 @@ agc_frame_dump_io
 agc_gcn_color_target
 agc_gcn_decode
 agc_gcn_ds_decode
+agc_gcn_image_format
 agc_gcn_vintrp_decode
 agc_gcn_vop2_promotion
 agc_gcn_vop3_compare_true
 agc_gcn_vop3_modifiers
+agc_gcn_vopc_decode
 agc_graphics_pipeline_library
 agc_gs_oversubscription_tests
 agc_guarded_memory_loads
