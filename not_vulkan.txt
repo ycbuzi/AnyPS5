@@ -222,6 +222,7 @@ shader_ir_use_rewrite
 shader_memory_decoder_tolerance
 shader_operand_types
 shader_ssa_pass_reads
+video_out_color_space_conversion_host_write_tests
 video_out_dialog_input
 video_out_flip_decode
 video_out_flip_unavailable
