@@ -86,7 +86,10 @@ agc_gcn_color_target
 agc_gcn_decode
 agc_gcn_ds_decode
 agc_gcn_image_format
+agc_gcn_memory_decode
+agc_gcn_scalar_decode
 agc_gcn_vintrp_decode
+agc_gcn_vop1_export_decode
 agc_gcn_vop2_promotion
 agc_gcn_vop3_compare_true
 agc_gcn_vop3_modifiers
@@ -163,6 +166,7 @@ agc_runtime_switches_refused
 agc_runtime_switches_rotated
 agc_shader_cache_housekeeping_plain
 agc_shader_cache_housekeeping_plain-long
+agc_shader_cache_housekeeping_plain-no-prune
 agc_shader_disk_cache_pack_ownership
 agc_shader_empty_table_resolution
 agc_shader_helpers
