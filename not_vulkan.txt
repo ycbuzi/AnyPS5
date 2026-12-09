@@ -152,6 +152,7 @@ agc_memory_budget_zero
 agc_memset_exclusive_commands
 agc_mubuf_lds_decode
 agc_nan_payload_elimination
+agc_oversized_scalar_buffer
 agc_packet_info_tests
 agc_performance_overlay_device_selection_cpu
 agc_performance_overlay_statistics
