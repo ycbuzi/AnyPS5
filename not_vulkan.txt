@@ -263,6 +263,7 @@ video_out_color_space_conversion_host_write_tests
 video_out_dialog_input
 video_out_flip_decode
 video_out_flip_unavailable
+video_out_frame_watchdog
 video_out_hdr_probe
 video_out_host_display_mode
 video_out_host_fullscreen
