@@ -1008,8 +1008,9 @@ bool FixedNoOverwriteConflict(const GuestAllocations::Mutation& mutation, void* 
 }
 
 int PlaceHintInReservation(void* addr, size_t len, int flags) {
-    if (addr == nullptr || (flags & GuestMapFixedFlag) != 0 || !Reserved(addr, len)) return flags;
-    return flags | GuestMapFixedFlag;
+    constexpr int GuestMapNoOverwrite = 0x80;
+    if (addr == nullptr || !Reserved(addr, len)) return flags;
+    return (flags | GuestMapFixedFlag) & ~GuestMapNoOverwrite;
 }
 
 int DoMapDirect(void** addr, size_t len, int prot, int flags, int64_t physStart, size_t alignment) {
