@@ -5,6 +5,7 @@
 #include <array>
 #include <cstdio>
 #include <fstream>
+#include <cstdlib>
 #include <mutex>
 #include <stdexcept>
 #include <string>
@@ -424,7 +425,63 @@ std::filesystem::path ShortHostPath(const WorkingDirectory& state, const std::fi
     const auto relative = path.lexically_relative(state.root);
     return relative.empty() || *relative.begin() == ".." ? path : relative;
 }
+// Loose-file mods: ANYPS5_MODS_FILES names a host folder laid out like /app0. A file in it replaces the
+// title's file at the same path, ASCII case aside, for every open, stat and APR read, since they all
+// resolve through here. Nothing is added to directory listings. The folder is listed once, at the first
+// path resolved, so a lookup costs no disk access. Modules (eboot.bin, sce_module) are relinked and
+// left alone, and so are directories.
+struct ModFiles {
+    std::filesystem::path root;
+    // Lower-case, '/'-joined path under /app0 -> host file.
+    std::map<std::string, std::filesystem::path> files;
+    mutable std::mutex mutex;
+    mutable std::set<std::string> told;
+};
+std::string FoldName(std::string text) {
+    for (auto& character : text) if (character >= 'A' && character <= 'Z') character += 'a' - 'A';
+    return text;
+}
+const ModFiles* LoadedModFiles() {
+    static const ModFiles* mods = []() -> const ModFiles* {
+        const char* folder = std::getenv("ANYPS5_MODS_FILES");
+        if (folder == nullptr || *folder == '\0') return nullptr;
+        auto loaded = std::make_unique<ModFiles>();
+        loaded->root = std::filesystem::path(folder);
+        std::error_code error;
+        std::filesystem::recursive_directory_iterator entry(loaded->root, std::filesystem::directory_options::skip_permission_denied, error);
+        for (const std::filesystem::recursive_directory_iterator end; !error && entry != end; entry.increment(error)) {
+            std::error_code kind;
+            if (!entry->is_regular_file(kind)) continue;
+            const auto relative = entry->path().lexically_relative(loaded->root).generic_u8string();
+            loaded->files.emplace(FoldName(std::string(relative.begin(), relative.end())), entry->path().lexically_normal().make_preferred());
+        }
+        const auto shown = loaded->root.generic_u8string();
+        APS5_LOG_OUT("loose-file mods: %zu files in %s replace the title's own", loaded->files.size(), reinterpret_cast<const char*>(shown.c_str()));
+        if (loaded->files.empty()) return nullptr;
+        return loaded.release();
+    }();
+    return mods;
+}
+std::optional<std::filesystem::path> ModFile(const std::vector<std::string>& names, ModuleLookup module) {
+    if (module != ModuleLookup::None || names.size() < 2 || names.back().empty() || !SameName(names.front(), "app0")) return std::nullopt;
+    const auto* mods = LoadedModFiles();
+    if (mods == nullptr) return std::nullopt;
+    std::string key;
+    for (std::size_t index = 1; index < names.size(); ++index) {
+        if (index > 1) key += '/';
+        key += names[index];
+    }
+    const auto found = mods->files.find(FoldName(std::move(key)));
+    if (found == mods->files.end()) return std::nullopt;
+    std::lock_guard lock(mods->mutex);
+    if (mods->told.insert(found->first).second) {
+        const auto host = found->second.generic_u8string();
+        APS5_LOG_OUT("loose-file mod: /app0/%s comes from %s", found->first.c_str(), reinterpret_cast<const char*>(host.c_str()));
+    }
+    return found->second;
+}
 std::filesystem::path HostPath(WorkingDirectory& state, const std::vector<std::string>& names, ModuleLookup module = ModuleLookup::None) {
+    if (auto modded = ModFile(names, module)) return *modded;
     if (auto aliased = ResolveAlias(JoinNames(names), module)) return *aliased;
     if (auto provided = ProvidedPath(state, names)) return *provided;
     if (!FitsHostPath(Child(state.root, JoinNames(names)))) return ResolveHostPath({}, names, module);
