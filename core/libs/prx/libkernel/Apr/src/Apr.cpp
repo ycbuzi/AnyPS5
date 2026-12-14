@@ -7,6 +7,7 @@
 #include <condition_variable>
 #include <cstdint>
 #include <cstddef>
+#include <cstdlib>
 #include "SceTypes.hpp"
 #include "prx/libc/include/AppArchive.hpp"
 #include "prx/libc/include/General.hpp"
@@ -161,6 +162,14 @@ constexpr std::size_t MAX_NAME_LENGTH = 255;
 bool _listedPathIn(const std::string& directory, const std::string& name, std::filesystem::path& hostPath, std::uint64_t& bytes);
 
 bool _listedPath(const char* guestPath, std::filesystem::path& hostPath, std::uint64_t& bytes) {
+    // Loose-file mods (ANYPS5_MODS_FILES) replace files in libc's full path lookup, which this cached directory
+    // listing skips: it resolves only the directory. With mods on, every path takes the full lookup; ids are
+    // still cached per path, so that costs one lookup per file.
+    static const bool modded = [] {
+        const char* folder = std::getenv("ANYPS5_MODS_FILES");
+        return folder != nullptr && *folder != '\0';
+    }();
+    if (modded) return false;
     const std::string_view text(guestPath);
     const auto separator = text.find_last_of('/');
     if (text.empty() || text.front() != '/' || separator == 0 || text.size() >= MAX_PATH_LENGTH) return false;

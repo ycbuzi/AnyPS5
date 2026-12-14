@@ -11,6 +11,7 @@
 #include <thread>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -141,6 +142,40 @@ void CheckResolved(std::uint32_t id, std::uint64_t bytes) {
     Apr::CommandBufferObject buffer{Apr::BufferType::Generic, 0, sizeof(memory), 1, sizeof(memory), memory.data()};
     Require(sceKernelAprSubmitCommandBuffer(&buffer, 0) == 0, "APR could not read a resolved file");
     Require(std::string(data.data(), bytes) == std::string(bytes, 'x'), "APR read wrong bytes from a resolved file");
+}
+
+// Set before anything resolves a path: libc lists the mods folder once, at its first lookup.
+void SetModsFolder() {
+    const auto root = std::filesystem::absolute("apr_mods");
+    std::filesystem::remove_all(root);
+    std::filesystem::create_directories(root / "game");
+    std::filesystem::create_directories(root / "mods");
+    const auto folder = (root / "mods").string();
+#ifdef _WIN32
+    _putenv_s("ANYPS5_MODS_FILES", folder.c_str());
+#else
+    setenv("ANYPS5_MODS_FILES", folder.c_str(), 1);
+#endif
+}
+
+// APR ids come from libc's full lookup when mods are on, so a mod file replaces the title's file even after
+// the directory was listed for a sibling.
+void TestMods() {
+    const auto root = std::filesystem::absolute("apr_mods");
+    WriteBytes(root / "game" / "keep.bin", 7);
+    WriteBytes(root / "game" / "data.rpf", 3);
+    WriteBytes(root / "mods" / "DATA.rpf", 5);
+    AddPathAlias_nid_no_patch("/app0", (root / "game").string().c_str());
+    std::uint32_t id = 0;
+    std::uint32_t failed = 0;
+    std::uint64_t size = 0;
+    const char* kept = "/app0/keep.bin";
+    Require(sceKernelAprResolveFilepathsToIdsAndFileSizes(&kept, 1, &id, &size, &failed) == 0 && size == 7, "APR did not resolve a file the mods leave alone");
+    CheckResolved(id, 7);
+    const char* modded = "/app0/data.rpf";
+    Require(sceKernelAprResolveFilepathsToIdsAndFileSizes(&modded, 1, &id, &size, &failed) == 0 && size == 5, "APR resolved the title's file instead of the mod's");
+    CheckResolved(id, 5);
+    RemovePathAlias_nid_no_patch("/app0");
 }
 
 void TestResolve() {
@@ -794,7 +829,8 @@ void TestSmallStack(const Fixture& fixture) {
 
 int main(int argc, char** argv) {
     try {
-        Require(argc == 2, "expected host, direct, eof, errors, streams, resolve, fault or stack");
+        Require(argc == 2, "expected host, direct, eof, errors, streams, resolve, mods, fault or stack");
+        if (std::string(argv[1]) == "mods") SetModsFolder();
         const Fixture fixture;
         const std::string mode = argv[1];
         if (mode == "host") {
@@ -813,6 +849,8 @@ int main(int argc, char** argv) {
             TestStreams(fixture);
         } else if (mode == "resolve") {
             TestResolve();
+        } else if (mode == "mods") {
+            TestMods();
         } else if (mode == "priorities") {
             TestPriorities();
         } else if (mode == "order") {
