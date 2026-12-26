@@ -646,6 +646,16 @@ void RunBdaContractTests() {
             AgcDriver::Graphics::Require(SpirvStoresThroughAddresses(shader) == stores, "a BDA byte access was misread by the address store scan");
         }
     }
+    const auto loadsAtomically = [](const std::vector<std::uint32_t>& words) {
+        for (std::size_t offset = 5; offset < words.size() && (words[offset] >> 16u) != 0u; offset += words[offset] >> 16u) {
+            if ((words[offset] & 0xffffu) == spv::OpAtomicLoad) return true;
+        }
+        return false;
+    };
+    for (const bool bytePointers : {true, false}) {
+        SetBdaTestBytePointers(bytePointers);
+        AgcDriver::Graphics::Require(loadsAtomically(MakeBdaTestShader(0x1001, 8)) == !bytePointers, bytePointers ? "a BDA read through an 8-bit pointer became atomic" : "a BDA byte read of a shared 32-bit word is not atomic");
+    }
     SetBdaTestBytePointers(true);
     target.bdaAbiVersion = 0;
     reject([&] { ValidateBdaTarget(program, target); }, "ABI version");

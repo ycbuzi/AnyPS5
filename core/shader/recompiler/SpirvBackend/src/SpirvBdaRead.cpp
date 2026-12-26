@@ -89,7 +89,7 @@ std::uint32_t LoadPhysicalByte(SpirvEmitterState& state, std::uint32_t physical,
         return Unary(state, spv::OpUConvert, u32, loaded);
     }
     state.module.AddFunction(spv::OpConvertUToPtr, TypePhysicalU32Pointer(state), pointer, BdaWordAddress(state, physical));
-    state.module.AddFunction(spv::OpLoad, u32, loaded, pointer, accessMask, 4u);
+    state.module.AddFunction(spv::OpAtomicLoad, u32, loaded, pointer, ConstantU32(state, spv::ScopeDevice), ConstantU32(state, spv::MemorySemanticsMaskNone));
     return Binary(state, spv::OpBitwiseAnd, u32, Binary(state, spv::OpShiftRightLogical, u32, loaded, BdaByteShift(state, physical)), ConstantU32(state, 0xffu));
 }
 
